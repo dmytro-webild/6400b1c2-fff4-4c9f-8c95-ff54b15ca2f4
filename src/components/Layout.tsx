@@ -1,8 +1,11 @@
 import { Outlet } from "react-router-dom";
 import NavbarMenuPill from "@/components/navbars/NavbarMenuPill";
 import FooterWordmarkLanding from "@/components/sections/footer/FooterWordmarkLanding";
+import { useLanguage } from "@/utils/LanguageContext";
 
 export default function Layout() {
+  const { t } = useLanguage();
+
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="none">
       <header data-webild-section="Header">
@@ -10,23 +13,23 @@ export default function Layout() {
           brand="KURO STONE"
           navItems={[
             {
-              name: "L'Esprit",
+              name: t("nav.about"),
               href: "#about"
             },
             {
-              name: "La Carte",
+              name: t("nav.gallery"),
               href: "#gallery"
             },
             {
-              name: "Dégustation",
+              name: t("nav.pricing"),
               href: "#pricing"
             },
             {
-              name: "Membres",
+              name: t("nav.team"),
               href: "#team"
             },
             {
-              name: "Contact",
+              name: t("nav.contact"),
               href: "#contact"
             }
           ]}
@@ -44,16 +47,16 @@ export default function Layout() {
           brand="KURO STONE"
           links={[
             {
-              text: "Mentions Légales",
+              text: t("footer.legal"),
               href: "#"
             },
             {
-              text: "Politique de confidentialité",
+              text: t("footer.privacy"),
               href: "#"
             }
           ]}
-          tagline="L'excellence du sushi japonais dans un écrin de pierre et d'élégance à Casablanca."
-          copyright="© 2026 KURO STONE. Tous droits réservés."
+          tagline={t("footer.tagline")}
+          copyright={t("footer.copyright")}
         />
       </footer>
     </div>

@@ -7,8 +7,11 @@ import TestimonialPortraitQuote from "@/components/sections/testimonial/Testimon
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
 import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
+import { useLanguage } from "@/utils/LanguageContext";
 
 export default function HomePage() {
+  const { t, language } = useLanguage();
+
   return (
     <>
       <ModelStage
@@ -37,77 +40,80 @@ export default function HomePage() {
 
       <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="relative z-[45]">
         <HeroShapeSplit
-          tag="01 / Intro"
-          title="KURO STONE Sushi d'Exception"
-          description="Une expérience culinaire où la précision rencontre le minimalisme japonais."
+          key={`hero-${language}`}
+          tag={t("hero.tag")}
+          title={t("hero.title")}
+          description={t("hero.description")}
           primaryButton={{
-            text: "Réserver une table",
+            text: t("hero.btn.reserve"),
             href: "https://wa.me/212679141106"
           }}
           secondaryButton={{
-            text: "Découvrir le menu",
+            text: t("hero.btn.menu"),
             href: "#gallery"
           }}
-          scrollLabel="Faire défiler"
+          scrollLabel={t("hero.scroll")}
           introDelay={1.7}
         />
       </div>
 
       <div id="about" data-webild-section="AboutStatementBand" data-webild-section-id="AboutStatementBand-1" data-section="about" className="relative z-[45]">
         <AboutStatementBand
-          tag="01 / L'ESPRIT"
-          title="Un sanctuaire de pierre et d'exception au cœur de Casablanca."
-          description="Inspiré par les jardins zen du Japon, Kuro Stone célèbre l'art culinaire suprême où chaque création culinaire s'harmonise avec la pureté de la pierre naturelle."
+          key={`about-${language}`}
+          tag={t("about.tag")}
+          title={t("about.title")}
+          description={t("about.description")}
           button={{
-            text: "Notre carte",
+            text: t("about.button"),
             href: "#gallery"
           }}
-          visionTag="02 / Vision"
+          visionTag={t("about.visionTag")}
           items={[
             {
-              title: "PURETE"
+              title: t("about.purety")
             },
             {
-              title: "HARMONIE"
+              title: t("about.harmony")
             },
             {
-              title: "PRECISION"
+              title: t("about.precision")
             }
           ]}
-          line="✦ L'art pur de la gastronomie."
+          line={t("about.line")}
         />
       </div>
 
       <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" className="relative z-[45]" data-scene>
         <GalleryWordPanels
-          label="Nos Créations"
-          title="Sélection de Saison"
+          key={`gallery-${language}`}
+          label={t("gallery.label")}
+          title={t("gallery.title")}
           items={[
             {
-              title: "Omakase",
-              category: "Sashimi 850 DH",
-              description: "Sélection exclusive du chef préparée avec les poissons les plus nobles du marché.",
+              title: t("gallery.item1.title"),
+              category: t("gallery.item1.category"),
+              description: t("gallery.item1.desc"),
               imageSrc: "https://img.b2bpic.net/free-photo/sushi-dish-asian-restaurant_23-2148195622.jpg",
               imageAlt: "Sushi dish at asian restaurant"
             },
             {
-              title: "Nigiri",
-              category: "Signature 600 DH",
-              description: "Alliance subtile de tradition nipponne et de touches contemporaines au thon rouge.",
+              title: t("gallery.item2.title"),
+              category: t("gallery.item2.category"),
+              description: t("gallery.item2.desc"),
               imageSrc: "https://img.b2bpic.net/free-photo/sushi-rolls-with-yellow-red-caviar-wooden-board_114579-22086.jpg",
               imageAlt: "Sushi rolls with yellow and red caviar on a wooden board."
             },
             {
-              title: "Maki",
-              category: "Kuro 450 DH",
-              description: "Rolls d'exception enveloppés d'algues fines et agrémentés de touches de caviar.",
+              title: t("gallery.item3.title"),
+              category: t("gallery.item3.category"),
+              description: t("gallery.item3.desc"),
               imageSrc: "https://img.b2bpic.net/free-photo/asian-dish-with-wasabi-soy-sauce_23-2148195605.jpg",
               imageAlt: "Asian dish with wasabi and soy sauce"
             },
             {
-              title: "Plateau",
-              category: "Prestige 1200 DH",
-              description: "Voyage gustatif complet à travers nos spécialités gastronomiques les plus rares.",
+              title: t("gallery.item4.title"),
+              category: t("gallery.item4.category"),
+              description: t("gallery.item4.desc"),
               imageSrc: "https://img.b2bpic.net/free-photo/top-view-kappa-maki-rolls-with-shake-maki-sashimi-sushi-with-chopsticks-stand_141793-13135.jpg",
               imageAlt: "Top view kappa maki rolls with shake maki and sashimi sushi with chopsticks on a stand"
             }
@@ -117,91 +123,92 @@ export default function HomePage() {
 
       <div id="pricing" data-webild-section="PricingScopeColumns" data-webild-section-id="PricingScopeColumns-1" data-section="pricing" className="relative z-[45]">
         <PricingScopeColumns
-          tag="Menus Dégustation"
-          title="L'art de l'Omakase"
-          description="Découvrez nos formules gastronomiques façonnées selon l'arrivage quotidien de poissons nobles."
+          key={`pricing-${language}`}
+          tag={t("pricing.tag")}
+          title={t("pricing.title")}
+          description={t("pricing.description")}
           items={[
             {
-              title: "Découverte",
-              description: "Une initiation raffinée aux saveurs emblématiques de notre maison.",
+              title: t("pricing.plan1.title"),
+              description: t("pricing.plan1.desc"),
               price: "650 DH",
-              period: "Par personne",
+              period: t("pricing.perPerson"),
               specs: [
                 {
-                  label: "Service",
-                  value: "5 services signatures"
+                  label: t("pricing.plan1.spec1.label"),
+                  value: t("pricing.plan1.spec1.val")
                 },
                 {
-                  label: "Accord",
-                  value: "Thés rares & Sakés"
+                  label: t("pricing.plan1.spec2.label"),
+                  value: t("pricing.plan1.spec2.val")
                 },
                 {
-                  label: "Ambiance",
-                  value: "Comptoir en pierre"
+                  label: t("pricing.plan1.spec3.label"),
+                  value: t("pricing.plan1.spec3.val")
                 },
                 {
-                  label: "Durée",
-                  value: "1h30 d'expérience"
+                  label: t("pricing.plan1.spec4.label"),
+                  value: t("pricing.plan1.spec4.val")
                 }
               ],
               button: {
-                text: "Nous contacter",
+                text: t("pricing.contactBtn"),
                 href: "#contact"
               }
             },
             {
-              title: "Signature",
-              description: "L'expression ultime du savoir-faire de notre Chef sushiman.",
+              title: t("pricing.plan2.title"),
+              description: t("pricing.plan2.desc"),
               price: "950 DH",
-              period: "Par personne",
+              period: t("pricing.perPerson"),
               specs: [
                 {
-                  label: "Service",
-                  value: "8 services d'exception"
+                  label: t("pricing.plan2.spec1.label"),
+                  value: t("pricing.plan2.spec1.val")
                 },
                 {
-                  label: "Accord",
-                  value: "Grandes cuvées & Sakés"
+                  label: t("pricing.plan2.spec2.label"),
+                  value: t("pricing.plan2.spec2.val")
                 },
                 {
-                  label: "Ambiance",
-                  value: "Table panoramique"
+                  label: t("pricing.plan2.spec3.label"),
+                  value: t("pricing.plan2.spec3.val")
                 },
                 {
-                  label: "Durée",
-                  value: "2h00 d'expérience"
+                  label: t("pricing.plan2.spec4.label"),
+                  value: t("pricing.plan2.spec4.val")
                 }
               ],
               button: {
-                text: "Nous contacter",
+                text: t("pricing.contactBtn"),
                 href: "#contact"
               }
             },
             {
-              title: "Kuro Prestige",
-              description: "Le parcours culinaire sur mesure avec pièces rares et caviar.",
+              title: t("pricing.plan3.title"),
+              description: t("pricing.plan3.desc"),
               price: "1400 DH",
-              period: "Par personne",
+              period: t("pricing.perPerson"),
               specs: [
                 {
-                  label: "Service",
-                  value: "12 créations privées"
+                  label: t("pricing.plan3.spec1.label"),
+                  value: t("pricing.plan3.spec1.val")
                 },
                 {
-                  label: "Accord",
-                  value: "Sélection sommelier"
+                  label: t("pricing.plan3.spec2.label"),
+                  value: t("pricing.plan3.spec2.val")
                 },
                 {
-                  label: "Ambiance",
-                  value: "Salon privé Kuro"
+                  label: t("pricing.plan3.spec3.label"),
+                  value: t("pricing.plan3.spec3.val")
                 },
                 {
-                  label: "Durée",
-                  value: "2h30 d'expérience"
+                  label: t("pricing.plan3.spec4.label"),
+                  value: t("pricing.plan3.spec4.val")
                 }
               ],
               button: {
-                text: "Nous contacter",
+                text: t("pricing.contactBtn"),
                 href: "#contact"
               }
             }
@@ -211,43 +218,44 @@ export default function HomePage() {
 
       <div id="team" data-webild-section="TeamCoverflowCards" data-webild-section-id="TeamCoverflowCards-1" data-section="team" className="relative z-[45]">
         <TeamCoverflowCards
-          tag="05 / NOS MAÎTRES"
-          title="L'esprit derrière Kuro Stone"
-          subline="L'excellence culinaire japonaise."
+          key={`team-${language}`}
+          tag={t("team.tag")}
+          title={t("team.title")}
+          subline={t("team.subline")}
           items={[
             {
               name: "Kenji Sato",
-              role: "Chef Exécutif",
+              role: t("team.member1.role"),
               imageSrc: "https://img.b2bpic.net/free-photo/cook-cuts-salmon-into-slices_140725-4385.jpg",
               imageAlt: "Cook cuts salmon into a slices"
             },
             {
               name: "Akira Tanaka",
-              role: "Maître Sushi",
+              role: t("team.member2.role"),
               imageSrc: "https://img.b2bpic.net/free-photo/chef-preparing-recipe_23-2148145562.jpg",
               imageAlt: "Chef preparing a recipe"
             },
             {
               name: "Yumi Endo",
-              role: "Sommelière de Saké",
+              role: t("team.member3.role"),
               imageSrc: "https://img.b2bpic.net/free-photo/sommelier-tasting-red-wine-close-up-portrait-elegant-woman-with-red-lips-lady-holding-glass-with-red-wine-looking-camera_1157-42117.jpg",
               imageAlt: "Sommelier tasting red wine. Close up portrait of elegant woman with red lips. Lady holding glass with red wine and looking at camera."
             },
             {
               name: "Sarah Bernard",
-              role: "Directrice de Salle",
+              role: t("team.member4.role"),
               imageSrc: "https://img.b2bpic.net/free-photo/portrait-positive-woman-black-shirt-posing-white-background-high-quality-photo_114579-61008.jpg",
               imageAlt: "Portrait of positive woman in black shirt posing on white background. High quality photo"
             },
             {
               name: "Hugo Garnier",
-              role: "Maître d'Hôtel",
+              role: t("team.member5.role"),
               imageSrc: "https://img.b2bpic.net/free-photo/portrait-happy-successful-businessman-standing-restaurant-with-crossed-arm_23-2147955259.jpg",
               imageAlt: "Portrait of a happy successful businessman standing in restaurant with crossed arm"
             },
             {
               name: "Manon Moreau",
-              role: "Chef Pâtissière",
+              role: t("team.member6.role"),
               imageSrc: "https://img.b2bpic.net/free-photo/handsome-young-chef-decorating-delicious-dessert_23-2147863806.jpg",
               imageAlt: "Handsome young chef decorating delicious dessert"
             }
@@ -257,27 +265,28 @@ export default function HomePage() {
 
       <div id="testimonial" data-webild-section="TestimonialPortraitQuote" data-webild-section-id="TestimonialPortraitQuote-1" data-section="testimonial" className="relative z-[45]">
         <TestimonialPortraitQuote
-          label="EXPÉRIENCE"
-          title="Ils ont voyagé chez nous"
+          key={`testimonial-${language}`}
+          label={t("testimonial.label")}
+          title={t("testimonial.title")}
           items={[
             {
-              quote: "Une expérience gastronomique inoubliable. Les sushis au caviar sur plaque de schiste brut sont d'une finesse rare à Casablanca.",
+              quote: t("testimonial.q1.quote"),
               name: "Julie Laurent",
-              role: "Cliente habituée",
+              role: t("testimonial.q1.role"),
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-person-eating-sushi_23-2151345038.jpg",
               imageAlt: "Close up on person eating sushi"
             },
             {
-              quote: "Le décor minimaliste en pierre noire et les créations du chef créent une vraie magie. L'Omakase est tout simplement remarquable.",
+              quote: t("testimonial.q2.quote"),
               name: "Thomas Roux",
-              role: "Amateur de gastronomie",
+              role: t("testimonial.q2.role"),
               imageSrc: "https://img.b2bpic.net/free-photo/couple-having-dinner-restaurant_23-2148018793.jpg",
               imageAlt: "Couple having dinner at a restaurant"
             },
             {
-              quote: "Un voyage d'exception entre textures minérales et saveurs japonaises. Le service attentionné rend chaque moment précieux.",
+              quote: t("testimonial.q3.quote"),
               name: "Nicolas Girard",
-              role: "Gastronome, Casablanca",
+              role: t("testimonial.q3.role"),
               imageSrc: "https://img.b2bpic.net/free-photo/attractive-woman-restaurant_23-2147670261.jpg",
               imageAlt: "Attractive woman in restaurant"
             }
@@ -287,49 +296,50 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactUnderlineForm" data-webild-section-id="ContactUnderlineForm-1" data-section="contact" className="relative z-[45]">
         <ContactUnderlineForm
-          title="Réservez votre expérience"
+          key={`contact-${language}`}
+          title={t("contact.title")}
           fields={[
             {
               name: "fullName",
-              label: "Nom complet",
-              placeholder: "Votre nom et prénom",
+              label: t("contact.nameLabel"),
+              placeholder: t("contact.namePlaceholder"),
               required: true
             },
             {
               name: "email",
-              label: "Adresse e-mail",
+              label: t("contact.emailLabel"),
               type: "email",
               placeholder: "contact@kurostone.ma",
               required: true
             },
             {
               name: "phone",
-              label: "Téléphone",
+              label: t("contact.phoneLabel"),
               type: "tel",
               placeholder: "+212 679 141 106",
               required: true
             },
             {
               name: "message",
-              label: "Demande spéciale",
+              label: t("contact.messageLabel"),
               type: "textarea",
-              placeholder: "Date, heure souhaitée ou contraintes alimentaires",
+              placeholder: t("contact.messagePlaceholder"),
               required: false
             }
           ]}
-          servicesLabel="Expérience"
+          servicesLabel={t("contact.servicesLabel")}
           services={[
-            "Omakase",
-            "Table Privée",
-            "Dégustation",
-            "Événement"
+            t("contact.service1"),
+            t("contact.service2"),
+            t("contact.service3"),
+            t("contact.service4")
           ]}
           button={{
-            text: "Envoyer"
+            text: t("contact.submit")
           }}
-          successText="Message transmis avec succès"
-          sendingText="Envoi en cours..."
-          errorText="Une erreur est survenue"
+          successText={t("contact.success")}
+          sendingText={t("contact.sending")}
+          errorText={t("contact.error")}
         />
       </div>
     </>

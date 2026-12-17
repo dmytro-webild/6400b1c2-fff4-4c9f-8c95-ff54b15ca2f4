@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
+import { useLanguage } from "@/utils/LanguageContext";
 
 type NavItem = { name: string; href: string };
 
@@ -30,9 +31,12 @@ const NavbarMenuPill = ({
     { name: "Contact", href: "#contact" },
   ],
   contact = { text: "hello@ostra.studio", href: "mailto:hello@ostra.studio" },
-  menuText = "Menu",
-  closeText = "Close",
+  menuText: customMenuText,
+  closeText: customCloseText,
 }: NavbarMenuPillProps) => {
+  const { language, setLanguage, t } = useLanguage();
+  const menuText = customMenuText ?? t("nav.menu");
+  const closeText = customCloseText ?? t("nav.close");
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -73,22 +77,45 @@ const NavbarMenuPill = ({
           </div>
         </a>
 
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-label={open ? closeText : menuText}
-          onClick={() => setOpen((value) => !value)}
-          className="flex h-[2.75rem] shrink-0 items-center justify-center gap-[0.5625rem] rounded-full border border-foreground px-[1.0625rem] transition-colors duration-300 hover:bg-foreground hover:text-background"
-        >
-          <div aria-hidden="true" className="grid font-mono text-[length:var(--text-label)] uppercase leading-none">
-            <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}>{menuText}</p>
-            <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}>{closeText}</p>
+        <div className="flex items-center gap-[0.5rem]">
+          {/* Language Switcher Button */}
+          <div className="flex h-[2.75rem] shrink-0 items-center rounded-full border border-foreground/40 bg-background/80 px-[0.75rem] backdrop-blur-sm transition-colors duration-300 hover:border-foreground">
+            <button
+              type="button"
+              onClick={() => setLanguage("fr")}
+              className={`font-mono text-[length:var(--text-label)] uppercase transition-colors ${language === "fr" ? "font-bold text-accent" : "text-muted-foreground hover:text-foreground"}`}
+              aria-label="Changer la langue en Français"
+            >
+              FR
+            </button>
+            <span className="mx-[0.375rem] font-mono text-[length:var(--text-label)] text-foreground/30">/</span>
+            <button
+              type="button"
+              onClick={() => setLanguage("en")}
+              className={`font-mono text-[length:var(--text-label)] uppercase transition-colors ${language === "en" ? "font-bold text-accent" : "text-muted-foreground hover:text-foreground"}`}
+              aria-label="Switch language to English"
+            >
+              EN
+            </button>
           </div>
-          <div aria-hidden="true" className="relative h-[0.5rem] w-[1.125rem]">
-            <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 rotate-45" : "top-0"}`} />
-            <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 -rotate-45" : "bottom-0"}`} />
-          </div>
-        </button>
+
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-label={open ? closeText : menuText}
+            onClick={() => setOpen((value) => !value)}
+            className="flex h-[2.75rem] shrink-0 items-center justify-center gap-[0.5625rem] rounded-full border border-foreground px-[1.0625rem] transition-colors duration-300 hover:bg-foreground hover:text-background"
+          >
+            <div aria-hidden="true" className="grid font-mono text-[length:var(--text-label)] uppercase leading-none">
+              <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}>{menuText}</p>
+              <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}>{closeText}</p>
+            </div>
+            <div aria-hidden="true" className="relative h-[0.5rem] w-[1.125rem]">
+              <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 rotate-45" : "top-0"}`} />
+              <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 -rotate-45" : "bottom-0"}`} />
+            </div>
+          </button>
+        </div>
       </motion.nav>
 
       <AnimatePresence>
